@@ -60,8 +60,18 @@ def load_data_from_gcs_to_bq():
 		            {"name": "formatted", "type": "STRING", "mode": "NULLABLE"},
                     {"name": "as_of", "type": "TIMESTAMP", "mode": "NULLABLE"},
                     {"name": "collected_at", "type": "TIMESTAMP", "mode": "NULLABLE"},
+                    {"name": "ingested_at", "type": "TIMESTAMP", "mode": "NULLABLE"},
+                    {"name": "observed_at", "type": "TIMESTAMP", "mode": "NULLABLE"},
                     {"name": "synthetic", "type": "STRING", "mode": "NULLABLE"},
                     {"name": "age_days", "type": "STRING", "mode": "NULLABLE"}
+                ]
+            elif r['commodity'] == 'WTI_USD' or r['commodity'] == 'BRENT_CRUDE_USD':
+                specific_fields = [
+                    {"name": "name", "type": "STRING", "mode": "NULLABLE"},           
+                    {"name": "change_24h", "type": "STRING", "mode": "NULLABLE"},
+                    {"name": "benchmark", "type": "STRING", "mode": "NULLABLE"},
+                    {"name": "contract_month", "type": "STRING", "mode": "NULLABLE"},
+                    {"name": "data_status", "type": "STRING", "mode": "NULLABLE"}
                 ]
             else:
                 specific_fields = [
